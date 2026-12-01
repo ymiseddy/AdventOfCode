@@ -31,7 +31,3 @@ if __name__ == "__main__":
     part_02("day01s1.txt")
     part_02("day01p1.txt")
 
-#    part_02("day0s1.txt")
-#    part_02("day0.txt")
-
-
