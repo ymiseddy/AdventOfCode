@@ -1,6 +1,7 @@
 import tools as t
 import numpy as np
 from collections import Counter
+from itertools import pairwise
 
 def load_data(filename) -> list[str]:
     data = t.load(filename)
@@ -8,48 +9,38 @@ def load_data(filename) -> list[str]:
     return lines
 
 path = "roygbv"
+reverse_path = path[0] + path[:0:-1]
+path_length = len(path)
+positions = {c: i for i, c in enumerate(path)}
 
 def compute_distance(line: str) -> int:
-    p = 0
-    for c in line:
-        while True:
-            p += 1
-            mp = p % len(path)
-            if path[mp] == c:
-                break
-    return p
-
+    return sum(
+        (positions[b] - positions[a]) % path_length or path_length
+        for a, b in pairwise(path[0] + line)
+    )
 
 def part_01(filename: str) -> None:
     result = 0
     lines = load_data(filename)
+
+    # For the samples, since there were several, I put one on each line.
+
     for line in lines:
         result = compute_distance(line)
         print("Total distance: ", result)
     print(f"Part 1: result = {result}")
 
+def compute_longest_arrangement(line: str) -> int:
+    counts = Counter(line)
+    arrangement = "".join(c * counts[c] for c in reverse_path)
+    return compute_distance(arrangement)
+
 def part_02(filename: str) -> None:
     result = 0
     lines = load_data(filename)
-    path = "roygbv"
-    path_length = len(path)
     path_vals = {c:n for n,c in enumerate(path)}
     for line in lines:
-        p = 0
-        counts = dict(Counter(line))
-        new_path = []
-        while (not all(v == 0 for v in counts.values())):
-            mp = p % len(path)
-            for x in range(path_length):
-                cc = path[(mp - x) % path_length]
-                if counts.get(cc, 0) > 0:
-                    new_path.append(cc)
-                    counts[cc] -= 1
-                    break
-            else:
-                raise ValueError("No valid character found in path")
-        new_path = "".join(new_path)
-        result = compute_distance(new_path)
+        result = compute_longest_arrangement(line)
         print("Total distance: ", result)
 
     print(f"Part 2: result = {result}")
