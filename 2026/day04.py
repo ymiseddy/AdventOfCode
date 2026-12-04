@@ -1,7 +1,4 @@
 import tools as t
-import numpy as np
-from itertools import combinations
-from collections import defaultdict
 
 def load_data(filename) -> list[str]:
     data = t.load(filename)
@@ -20,7 +17,6 @@ def find_minimum_repeated(s: str) -> int:
                 if pattern[p] == "?":
                     pattern = pattern[:p] + s[i] + pattern[p+1:]
                     continue
-                print("nomatch", pattern, pattern[p], s[i])
                 break
         else:
             return len(pattern)
@@ -33,7 +29,6 @@ def part_01(filename: str) -> None:
     for line in lines:
         count = find_minimum_repeated(line)
         result += count
-        print(line, count)
     print(f"Part 1: result = {result}")
 
 def part_02(filename: str) -> None:
