@@ -1,0 +1,24 @@
+import tools as t
+
+def load_data(filename) -> list[str]:
+    data = t.load(filename)
+    lines = data.splitlines()
+    return lines
+
+def part_01(filename: str) -> None:
+    result = 0
+    lines = load_data(filename)
+    print(f"Part 1: result = {result}")
+
+def part_02(filename: str) -> None:
+    result = 0
+    lines = load_data(filename)
+    print(f"Part 1: result = {result}")
+
+if __name__ == "__main__":
+    #part_01("day00s1.txt")
+    #part_01("day00.txt")
+    print()
+    #part_02("day05s1.txt")
+    #part_02("day00.txt")
+
