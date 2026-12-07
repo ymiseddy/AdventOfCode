@@ -190,8 +190,8 @@ def part_02(filename: str) -> None:
 
 
 if __name__ == "__main__":
-    #part_01("day06s1.txt")
-    #part_01("day06.txt")
+    part_01("day06s1.txt")
+    part_01("day06.txt")
     print()
     #part_02("day06s1.txt")
     part_02("day06.txt")
