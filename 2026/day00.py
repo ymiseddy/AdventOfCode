@@ -13,12 +13,12 @@ def part_01(filename: str) -> None:
 def part_02(filename: str) -> None:
     result = 0
     lines = load_data(filename)
-    print(f"Part 1: result = {result}")
+    print(f"Part 2: result = {result}")
 
 if __name__ == "__main__":
     #part_01("day00s1.txt")
     #part_01("day00.txt")
     print()
-    #part_02("day05s1.txt")
+    #part_02("day00s1.txt")
     #part_02("day00.txt")
 
