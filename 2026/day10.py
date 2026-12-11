@@ -90,41 +90,6 @@ def build_dist(grid, shelters):
     return dist
 
 
-def o_simultaneous_solve_robots(grid) -> int:
-    robots = tuple(find_all(grid, "@"))
-    shelters = set(find_all(grid, "S"))
-    dist = build_dist(grid, shelters)
-
-    h0 = h(robots, dist)
-    if h0 == float('inf'):
-        return -1  # unsolvable
-
-    queue = [(h0, 0, robots)]
-    best_g = {robots: 0}
-    while queue:
-        f, g, position = heapq.heappop(queue)
-        if g > best_g.get(position, float('inf')):
-            continue  # stale entry
-        if all(r in shelters for r in position):
-            return g
-
-        for dx, dy in t.cardinal_directions:
-            new_positions = []
-            for x, y in position:
-                nx, ny = x + dx, y + dy
-                if 0 <= ny < len(grid) and 0 <= nx < len(grid[0]) and grid[ny][nx] != '#':
-                    new_positions.append((nx, ny))
-                else:
-                    new_positions.append((x, y))
-            new_positions = tuple(new_positions)
-            if new_positions == position:
-                continue
-            ng = g + 1
-            if ng < best_g.get(new_positions, float('inf')):
-                best_g[new_positions] = ng
-                heapq.heappush(queue, (ng + h(new_positions, dist), ng, new_positions))
-    return -1
-
 def h(positions, dist) -> float:
     return max(dist.get(p, float('inf')) for p in positions)
 
