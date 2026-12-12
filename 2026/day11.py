@@ -53,7 +53,6 @@ def run_program(
 ) -> int:
     # print(f"Starting acc={acc}")
     for n, (op, op_value, cond, cond_value) in enumerate(program):
-        # print(f"Line {n+1}: acc->{acc} {op} {op_value} (cond: {cond} {cond_value})")
         if cond is not None:
             if cond == "<" and not (acc < cond_value):
                 continue
@@ -66,8 +65,6 @@ def run_program(
             acc = op_value - acc
         else:
             raise ValueError(f"Invalid operation: {op} in line {n + 1}")
-        # print(f"Line {n+1}: acc: {acc}")
-        # input()
     return acc
 
 
